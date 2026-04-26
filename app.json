@@ -1,15 +1,16 @@
 {
   "expo": {
-    "name": "hackathon-mobile",
-    "slug": "hackathon-mobile",
+    "name": "AgriConnect Smart",
+    "slug": "agriconnect-smart",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "hackathonmobile",
+    "scheme": "agriconnect",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.medslimane.agriconnect-smart"
     },
     "android": {
       "adaptiveIcon": {
@@ -19,7 +20,10 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "permissions": [
+        "android.permission.RECORD_AUDIO"
+      ]
     },
     "web": {
       "output": "static",
@@ -27,6 +31,13 @@
     },
     "plugins": [
       "expo-router",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow $(PRODUCT_NAME) to access photos to analyze biomass images.",
+          "cameraPermission": "Allow $(PRODUCT_NAME) to use the camera to capture biomass photos for AI analysis."
+        }
+      ],
       [
         "expo-splash-screen",
         {
